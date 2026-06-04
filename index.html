@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubik's Cube 2.0 — 最短解</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>魔術方塊最短解</h1>
+    <p class="hint">
+      請以 <b>白色朝上、綠色朝你(前)</b> 的方向握住方塊,逐格輸入顏色。<br />
+      中心塊已固定;解答步驟也以此方向為準(U=上 R=右 F=前 D=下 L=左 B=後)。
+    </p>
+  </header>
+
+  <main>
+    <section class="palette" id="palette" aria-label="顏色選擇">
+      <span class="palette-label">畫筆:</span>
+      <!-- swatches injected -->
+    </section>
+
+    <section class="net" id="net" aria-label="方塊展開圖">
+      <!-- faces injected -->
+    </section>
+
+    <section class="controls">
+      <button id="btn-reset" type="button">重設為已還原</button>
+      <button id="btn-scramble" type="button">隨機打亂(示範)</button>
+      <button id="btn-solve" type="button" class="primary">求解最短解</button>
+    </section>
+
+    <section class="status" id="status" aria-live="polite"></section>
+
+    <section class="solution" id="solution" hidden>
+      <h2>最短解(<span id="move-count">0</span> 步)</h2>
+      <div class="moves" id="moves"></div>
+
+      <div class="playback">
+        <!-- 3D 播放器(cubing.js 載入成功時顯示) -->
+        <div class="pb-3d" id="pb-3d" hidden></div>
+        <!-- 2D 展開圖(cubing.js 載入失敗時的備援) -->
+        <div class="net" id="pb-net" aria-label="逐步播放"></div>
+        <p class="pb-info" id="pb-info"></p>
+        <div class="pb-controls">
+          <button id="pb-prev" type="button">← 上一步</button>
+          <span class="pb-progress" id="pb-progress"></span>
+          <button id="pb-next" type="button">下一步 →</button>
+        </div>
+        <div class="pb-controls">
+          <button id="pb-play" type="button">▶ 全部播放</button>
+        </div>
+        <p class="pb-hint" id="pb-hint-3d" hidden>維持 <b>白上綠前</b> 的方向看。按 <b>下一步</b>,3D 方塊會<b>動畫轉動</b>那一步;可用滑鼠<b>拖曳旋轉視角</b>。想一次看完按「全部播放」。</p>
+        <p class="pb-hint" id="pb-hint-2d">維持 <b>白上綠前</b> 握住方塊,跟著畫面逐步轉。<b>藍框</b>就是這一步要轉的面;畫面方塊會同步更新,每轉一步都能跟它對照。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- cubing.js:只負責 3D 動畫呈現,註冊 <twisty-player> 自訂元件(求解仍用 cubejs) -->
+  <script src="https://cdn.cubing.net/v0/js/cubing/twisty" type="module"></script>
+  <script src="vendor/cubejs/cube.js"></script>
+  <script src="vendor/cubejs/solve.js"></script>
+  <script src="js/cube-core.js"></script>
+  <script src="js/cube-solver.js"></script>
+  <script src="js/alg.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

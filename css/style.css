@@ -1,0 +1,136 @@
+:root {
+  --sticker: 48px;
+  --gap: 5px;
+  --c-W: #f6f6f6; --c-R: #c41e3a; --c-G: #009e60;
+  --c-Y: #ffd500; --c-O: #ff5800; --c-B: #0051ba;
+  --line: #222;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, "Microsoft JhengHei", sans-serif;
+  background: #f0f2f5;
+  color: #1a1a1a;
+  padding: 24px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+header { text-align: center; margin-bottom: 20px; }
+h1 { margin: 0 0 8px; font-size: 1.6rem; }
+.hint { margin: 0; color: #555; font-size: 0.9rem; line-height: 1.6; }
+
+main { max-width: 900px; margin: 0 auto; }
+
+/* 畫筆 */
+.palette {
+  display: flex; align-items: center; gap: 10px;
+  justify-content: center; flex-wrap: wrap; margin-bottom: 20px;
+}
+.palette-label { color: #555; font-size: 0.9rem; }
+.swatch {
+  width: 44px; height: 44px; border-radius: 8px;
+  border: 2px solid rgba(0,0,0,0.25); cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  touch-action: manipulation;
+}
+.swatch.active { transform: scale(1.18); box-shadow: 0 0 0 3px #333; }
+
+/* 展開圖:4 欄 × 3 列,十字佈局 */
+.net {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  grid-template-rows: repeat(3, max-content);
+  grid-template-areas:
+    ".  u  .  ."
+    "l  f  r  b"
+    ".  d  .  .";
+  gap: 12px;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+.face {
+  display: grid;
+  grid-template-columns: repeat(3, var(--sticker));
+  grid-template-rows: repeat(3, var(--sticker));
+  gap: var(--gap);
+  padding: var(--gap);
+  background: var(--line);
+  border-radius: 6px;
+  position: relative;
+}
+.face[data-face="U"] { grid-area: u; }
+.face[data-face="L"] { grid-area: l; }
+.face[data-face="F"] { grid-area: f; }
+.face[data-face="R"] { grid-area: r; }
+.face[data-face="B"] { grid-area: b; }
+.face[data-face="D"] { grid-area: d; }
+
+.sticker {
+  border-radius: 4px; cursor: pointer; border: none;
+  padding: 0; position: relative;
+  transition: transform 0.05s;
+  touch-action: manipulation;
+}
+.sticker:hover { transform: scale(1.06); }
+.sticker.center { cursor: not-allowed; }
+.sticker.center::after {
+  content: ""; position: absolute; inset: 38%;
+  border-radius: 50%; background: rgba(0,0,0,0.28);
+}
+.sticker[data-color="W"] { background: var(--c-W); box-shadow: inset 0 0 0 1px #ccc; }
+.sticker[data-color="R"] { background: var(--c-R); }
+.sticker[data-color="G"] { background: var(--c-G); }
+.sticker[data-color="Y"] { background: var(--c-Y); }
+.sticker[data-color="O"] { background: var(--c-O); }
+.sticker[data-color="B"] { background: var(--c-B); }
+
+/* 控制 */
+.controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+button {
+  font-size: 1rem; padding: 13px 24px; border-radius: 8px;
+  border: 1px solid #bbb; background: #fff; cursor: pointer;
+  touch-action: manipulation;
+}
+button:hover { background: #f3f3f3; }
+button.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+button.primary:hover { background: #1d4ed8; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* 狀態 */
+.status { text-align: center; min-height: 24px; font-size: 0.95rem; margin-bottom: 12px; }
+.status.ok { color: #16a34a; font-weight: 600; }
+.status.err { color: #dc2626; }
+.status .err-list { text-align: left; display: inline-block; margin: 6px auto 0; }
+
+/* 解答 */
+.solution { text-align: center; background: #fff; border-radius: 10px; padding: 16px; }
+.solution h2 { font-size: 1.1rem; margin: 0 0 12px; }
+.moves { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+.move {
+  font-family: ui-monospace, "Cascadia Code", monospace;
+  background: #1e293b; color: #fff; padding: 8px 12px;
+  border-radius: 6px; font-size: 1rem; min-width: 40px;
+  touch-action: manipulation;
+}
+.move.done { background: #94a3b8; }
+.move.current { background: #2563eb; box-shadow: 0 0 0 2px #93c5fd; }
+
+/* 逐步播放 */
+.playback { --sticker: 38px; margin-top: 16px; border-top: 1px solid #eee; padding-top: 16px; }
+
+/* 3D 播放器(twisty-player)*/
+.pb-3d { display: flex; justify-content: center; margin-bottom: 6px; }
+.pb-3d twisty-player { width: 100%; max-width: 500px; height: 440px; }
+.face.highlight { outline: 4px solid #2563eb; outline-offset: 2px; z-index: 1; }
+.face-badge {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 2.4rem; line-height: 1; color: #1d4ed8; font-weight: bold; pointer-events: none;
+  text-shadow: 0 0 5px #fff, 0 0 5px #fff, 0 0 5px #fff;
+}
+.face-badge.half { font-size: 1.2rem; }
+.pb-info { font-size: 1.05rem; margin: 14px 0 10px; min-height: 24px; }
+.pb-controls { display: flex; gap: 14px; justify-content: center; align-items: center; }
+.pb-progress { color: #555; min-width: 64px; font-variant-numeric: tabular-nums; }
+.pb-hint { color: #777; font-size: 0.92rem; line-height: 1.6; margin: 12px 0 0; }
